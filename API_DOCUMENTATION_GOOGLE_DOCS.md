@@ -168,6 +168,68 @@ EXAMPLE RESPONSE
 }
 
 
+─────────────────────────────────────────────────────────────────
+
+3. COMPANY SIGNALS BY BUSINESS ID
+
+Get all signals for a specific company using its Business ID.
+
+Endpoint: GET /api/customer/signals/company/by-business-id
+
+Use Case: Retrieve signals when you have a Business ID but not the specific company URL.
+
+
+PARAMETERS
+
+business_id (Required)
+    Type: string
+    Description: The unique identifier for the business
+    Example: 29126256
+
+start_time (Optional)
+    Type: string
+    Description: Start of date range. Default: 6 months ago
+    Example: 2025-06-01T00:00:00Z
+
+end_time (Optional)
+    Type: string
+    Description: End of date range. Default: now
+    Example: 2025-11-30T23:59:59Z
+
+signal_types (Optional)
+    Type: string
+    Description: Comma-separated list of signal types. Default: all
+    Example: linkedin_company,jobs
+
+
+EXAMPLE REQUEST
+
+https://lead-enricher-api.onrender.com/api/customer/signals/company/by-business-id?business_id=29126256
+
+
+EXAMPLE RESPONSE
+
+{
+  "company_url": "https://meetiqm.com",
+  "business_id": "29126256",
+  "start_time": "2025-06-01T00:00:00Z",
+  "end_time": "2025-11-30T23:59:59Z",
+  "total_signals": 15,
+  "signals": [
+    {
+      "type": "linkedin_company_post",
+      "timestamp": "2025-09-11T09:48:00+00:00",
+      "company_url": "https://meetiqm.com",
+      "company_linkedin_url": "https://www.linkedin.com/company/iqm-quantum-computers/",
+      "business_id": "29126256",
+      "signal": "Raised largest Series B",
+      "signal_category": "Funding",
+      "post_link": "https://www.linkedin.com/feed/update/urn:li:activity:7371842095055212544"
+    }
+  ]
+}
+
+
 ═══════════════════════════════════════════════════════════════════
 
 SIGNAL CATEGORIES
@@ -201,6 +263,10 @@ timestamp
 company_url
     Type: string
     Description: Company website URL
+
+business_id
+    Type: string
+    Description: The unique identifier for the business (when queried by business_id)
 
 signal
     Type: string
@@ -423,7 +489,3 @@ Version 1.0 (November 2025)
 
 
 ═══════════════════════════════════════════════════════════════════
-
-
-
-
